@@ -18,7 +18,11 @@
   <a href="https://www.ovhcloud.com"><img src="https://raw.githubusercontent.com/juju35/ha-cloud-bill-card/main/images/ovh.png" alt="OVHcloud" height="48"></a>&nbsp;&nbsp;
   <a href="https://www.hetzner.com"><img src="https://raw.githubusercontent.com/juju35/ha-cloud-bill-card/main/images/hetzner.png" alt="Hetzner" height="48"></a>&nbsp;&nbsp;
   <a href="https://www.digitalocean.com"><img src="https://raw.githubusercontent.com/juju35/ha-cloud-bill-card/main/images/digital_ocean.png" alt="DigitalOcean" height="48"></a>&nbsp;&nbsp;
-  <a href="https://www.cloudflare.com"><img src="https://raw.githubusercontent.com/juju35/ha-cloud-bill-card/main/images/cloudflare.png" alt="Cloudflare" height="48"></a>
+  <a href="https://www.cloudflare.com"><img src="https://raw.githubusercontent.com/juju35/ha-cloud-bill-card/main/images/cloudflare.png" alt="Cloudflare" height="48"></a>&nbsp;&nbsp;
+  <a href="https://azure.microsoft.com"><img src="https://raw.githubusercontent.com/juju35/ha-cloud-bill-card/main/images/azure.svg" alt="Azure" height="48"></a>&nbsp;&nbsp;
+  <a href="https://www.scaleway.com"><img src="https://raw.githubusercontent.com/juju35/ha-cloud-bill-card/main/images/scaleway.svg" alt="Scaleway" height="48"></a>&nbsp;&nbsp;
+  <a href="https://www.backblaze.com"><img src="https://raw.githubusercontent.com/juju35/ha-cloud-bill-card/main/images/backblaze.png" alt="Backblaze" height="48"></a>&nbsp;&nbsp;
+  <a href="https://www.oracle.com/cloud/"><img src="https://raw.githubusercontent.com/juju35/ha-cloud-bill-card/main/images/oracle.svg" alt="Oracle" height="48"></a>
 </p>
 
 An illustrated Lovelace card for **your cloud bill**: what is spent this month, what to expect at its end, the budget, each provider, and the service that suddenly costs more.
@@ -28,7 +32,11 @@ An illustrated Lovelace card for **your cloud bill**: what is spent this month, 
 | Card | Type | What it shows |
 |---|---|---|
 | [Cloud bill](#screenshots) | `custom:cloud-bill-card` | The month's cost against the budget, its curve beside last month's, the providers, the services and what rises. |
-| [Cloud bill mini](#screenshots) | `custom:cloud-bill-mini-card` | Spent, expected and the budget, with a zoom to the full card. |
+| [Cloud bill mini](#cloud-bill-mini) | `custom:cloud-bill-mini-card` | Spent, expected and the budget, with a zoom to the full card. |
+
+| On budget | Over budget |
+|---|---|
+| <img src="https://raw.githubusercontent.com/juju35/ha-cloud-bill-card/main/screenshots/cloud-bill-budget.png" alt="On budget" width="400"> | <img src="https://raw.githubusercontent.com/juju35/ha-cloud-bill-card/main/screenshots/cloud-bill-over.png" alt="Over budget" width="400"> |
 
 ## Features
 
@@ -51,7 +59,7 @@ The card reads **cost sensors of the running month**; it does not ask the provid
 | <img src="https://raw.githubusercontent.com/juju35/ha-cloud-bill-card/main/images/aws.png" alt="AWS" width="16"> | [AWS Cost](https://github.com/diego7marques/ha-aws-cost) | Found by itself: the month to date and the forecast |
 | | [RESTful](https://www.home-assistant.io/integrations/rest/), [Template](https://www.home-assistant.io/integrations/template/) or [Command line](https://www.home-assistant.io/integrations/command_line/) (built in) | Any provider with a billing API (see [below](#a-sensor-for-a-provider)) |
 
-A sensor of money whose name holds AWS, Azure, Google Cloud, OVH, Scaleway, Hetzner, DigitalOcean, Cloudflare, Backblaze or Oracle is found by itself; any other one is named in `providers`.
+A sensor of money whose name holds one of these providers is found by itself, with its icon: <img src="https://raw.githubusercontent.com/juju35/ha-cloud-bill-card/main/images/aws.png" alt="AWS" width="16"> AWS, <img src="https://raw.githubusercontent.com/juju35/ha-cloud-bill-card/main/images/azure.svg" alt="Azure" width="16"> Azure, <img src="https://raw.githubusercontent.com/juju35/ha-cloud-bill-card/main/images/google_cloud.png" alt="Google Cloud" width="16"> Google Cloud, <img src="https://raw.githubusercontent.com/juju35/ha-cloud-bill-card/main/images/ovh.png" alt="OVHcloud" width="16"> OVHcloud, <img src="https://raw.githubusercontent.com/juju35/ha-cloud-bill-card/main/images/scaleway.svg" alt="Scaleway" width="16"> Scaleway, <img src="https://raw.githubusercontent.com/juju35/ha-cloud-bill-card/main/images/hetzner.png" alt="Hetzner" width="16"> Hetzner, <img src="https://raw.githubusercontent.com/juju35/ha-cloud-bill-card/main/images/digital_ocean.png" alt="DigitalOcean" width="16"> DigitalOcean, <img src="https://raw.githubusercontent.com/juju35/ha-cloud-bill-card/main/images/cloudflare.png" alt="Cloudflare" width="16"> Cloudflare, <img src="https://raw.githubusercontent.com/juju35/ha-cloud-bill-card/main/images/backblaze.png" alt="Backblaze" width="16"> Backblaze, <img src="https://raw.githubusercontent.com/juju35/ha-cloud-bill-card/main/images/oracle.svg" alt="Oracle" width="16"> Oracle. Any other one is named in `providers`.
 
 ## Prerequisites
 
@@ -140,6 +148,14 @@ budget: 60
 
 Both cards take every option; the mini card uses the ones of its sections once zoomed in. Only `zoom` is its own.
 
+Each item of `providers` and `services`:
+
+| Key | Description |
+|---|---|
+| `entity` | The sensor with the cost of the running month |
+| `name`, `icon` | Its name and its icon |
+| `forecast` | `providers` only: a sensor with the provider's own estimate for the end of the month |
+
 ### A sensor for a provider
 
 A provider with a billing API needs one sensor. Give it a state class, so that Home Assistant keeps its daily values and the card can compare the months. With an API that answers the month's total in JSON:
@@ -170,22 +186,33 @@ homeassistant:
       state_class: total
 ```
 
-## Screenshots
+### A notification when the budget is spent
 
-| On budget | Over budget |
-|---|---|
-| <img src="https://raw.githubusercontent.com/juju35/ha-cloud-bill-card/main/screenshots/cloud-bill-budget.png" alt="On budget" width="400"> | <img src="https://raw.githubusercontent.com/juju35/ha-cloud-bill-card/main/screenshots/cloud-bill-over.png" alt="Over budget" width="400"> |
-| <img src="https://raw.githubusercontent.com/juju35/ha-cloud-bill-card/main/screenshots/cloud-bill-budget-dark.png" alt="On budget, dark" width="400"> | <img src="https://raw.githubusercontent.com/juju35/ha-cloud-bill-card/main/screenshots/cloud-bill-over-dark.png" alt="Over budget, dark" width="400"> |
+A card only shows while it is open: for a message on the phone, an automation next to it.
+
+```yaml
+automation:
+  - alias: Cloud budget spent
+    triggers:
+      - trigger: numeric_state
+        entity_id: sensor.ovh_month_cost
+        above: 60
+    actions:
+      - action: notify.notify
+        data:
+          message: "The cloud bill is past its budget"
+```
+
+## Screenshots
 
 | Services | Narrow |
 |---|---|
 | <img src="https://raw.githubusercontent.com/juju35/ha-cloud-bill-card/main/screenshots/cloud-bill-services.png" alt="Services" width="400"> | <img src="https://raw.githubusercontent.com/juju35/ha-cloud-bill-card/main/screenshots/cloud-bill-narrow.png" alt="Narrow" width="400"> |
 | <img src="https://raw.githubusercontent.com/juju35/ha-cloud-bill-card/main/screenshots/cloud-bill-services-dark.png" alt="Services, dark" width="400"> | <img src="https://raw.githubusercontent.com/juju35/ha-cloud-bill-card/main/screenshots/cloud-bill-narrow-dark.png" alt="Narrow, dark" width="400"> |
 
-| Mini, on budget | Mini, over budget |
+| On budget, dark | Over budget, dark |
 |---|---|
-| <img src="https://raw.githubusercontent.com/juju35/ha-cloud-bill-card/main/screenshots/cloud-bill-mini-budget.png" alt="Mini, on budget" width="320"> | <img src="https://raw.githubusercontent.com/juju35/ha-cloud-bill-card/main/screenshots/cloud-bill-mini-over.png" alt="Mini, over budget" width="320"> |
-| <img src="https://raw.githubusercontent.com/juju35/ha-cloud-bill-card/main/screenshots/cloud-bill-mini-budget-dark.png" alt="Mini, on budget, dark" width="320"> | <img src="https://raw.githubusercontent.com/juju35/ha-cloud-bill-card/main/screenshots/cloud-bill-mini-over-dark.png" alt="Mini, over budget, dark" width="320"> |
+| <img src="https://raw.githubusercontent.com/juju35/ha-cloud-bill-card/main/screenshots/cloud-bill-budget-dark.png" alt="On budget, dark" width="400"> | <img src="https://raw.githubusercontent.com/juju35/ha-cloud-bill-card/main/screenshots/cloud-bill-over-dark.png" alt="Over budget, dark" width="400"> |
 
 ### Animations
 
@@ -198,6 +225,15 @@ homeassistant:
 | Over budget | Over budget, dark |
 |---|---|
 | <img src="https://raw.githubusercontent.com/juju35/ha-cloud-bill-card/main/screenshots/cloud-bill-over-budget.gif" alt="Over budget" width="400"> | <img src="https://raw.githubusercontent.com/juju35/ha-cloud-bill-card/main/screenshots/cloud-bill-over-budget-dark.gif" alt="Over budget, dark" width="400"> |
+
+### Cloud bill mini
+
+Spent, expected and the budget. The button at the top right opens the full card in place; a second press folds it back.
+
+| On budget | Over budget | Zoomed in |
+|---|---|---|
+| <img src="https://raw.githubusercontent.com/juju35/ha-cloud-bill-card/main/screenshots/cloud-bill-mini-budget.png" alt="On budget" width="320"> | <img src="https://raw.githubusercontent.com/juju35/ha-cloud-bill-card/main/screenshots/cloud-bill-mini-over.png" alt="Over budget" width="320"> | <img src="https://raw.githubusercontent.com/juju35/ha-cloud-bill-card/main/screenshots/cloud-bill-mini-zoom.png" alt="Zoomed in" width="320"> |
+| <img src="https://raw.githubusercontent.com/juju35/ha-cloud-bill-card/main/screenshots/cloud-bill-mini-budget-dark.png" alt="On budget, dark" width="320"> | <img src="https://raw.githubusercontent.com/juju35/ha-cloud-bill-card/main/screenshots/cloud-bill-mini-over-dark.png" alt="Over budget, dark" width="320"> | <img src="https://raw.githubusercontent.com/juju35/ha-cloud-bill-card/main/screenshots/cloud-bill-mini-zoom-dark.png" alt="Zoomed in, dark" width="320"> |
 
 ## How it works
 
