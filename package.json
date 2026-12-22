@@ -1,0 +1,27 @@
+{
+  "name": "ha-cloud-bill-card",
+  "version": "1.0.0",
+  "description": "Lovelace card for cloud bills in Home Assistant: spent this month, estimate, budget, providers such as AWS, OVHcloud and Scaleway, and what rises",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/juju35/ha-cloud-bill-card.git"
+  },
+  "bugs": {
+    "url": "https://github.com/juju35/ha-cloud-bill-card/issues"
+  },
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/build.mjs && node --check dist/ha-cloud-bill-card.js",
+    "test": "node --test test/*.test.mjs",
+    "screenshots": "npm run build && node scripts/screenshots/cloud-bill.mjs && node scripts/screenshots/animations.mjs"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "@mdi/js": "^7.4.47",
+    "acorn": "^8.19.2",
+    "css-tree": "^3.2.1",
+    "playwright": "^1.66.0"
+  }
+}

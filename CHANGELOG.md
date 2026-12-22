@@ -1,0 +1,11 @@
+# Changelog
+
+## 1.0.0 - 2026-12-22
+
+### Features
+- **Cloud Bill Card** (`custom:cloud-bill-card`): the month's cloud bill, all providers together: **spent**, **expected** at the end of the month, the **budget**, and the curve beside last month's.
+- **What rises**: a service or a provider that costs much more than at the same time last month comes first.
+- **Providers** found by their names, and **services**, foldable, each one compared with last month.
+- **Illustrated header**: a cloud prints the bill over a small data centre; the receipt grows with the budget spent and reaches the ground past it; night with a dark theme.
+- **Cloud Bill Mini Card** (`custom:cloud-bill-mini-card`): spent, expected and the budget, with a zoom to the full card.
+- Visual editor for both cards, light and dark themes, 22 languages.
