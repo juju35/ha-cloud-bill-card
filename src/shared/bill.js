@@ -35,8 +35,8 @@ const cbPlain = (s) =>
 
 const cbLabel = (hass, id) => cbPlain(`${id.slice(id.indexOf(".") + 1)} | ${hass.states[id]?.attributes?.friendly_name || ""}`);
 // Not the month's cost so far: another day's, another month's, or an estimate.
-const CB_OTHER = /forecast|estimat|project|predict|prevision|last|previous|yesterday|precedent|dernier|hier|daily|today|per day|budget|limit|credit|balance|year|annee/;
-const CB_FORECAST = /forecast|estimat|project|predict|prevision/;
+const CB_OTHER = /forecast|estimat|projected|projection|predict|prevision|last|previous|yesterday|precedent|dernier|hier|daily|today|per day|budget|limit|credit|balance|year|annee/;
+const CB_FORECAST = /forecast|estimat|projected|projection|predict|prevision/;
 
 // The sensors that hold money: the device class, or a currency as the unit.
 const cbMoney = (st) => st?.attributes?.device_class === "monetary" || /^(€|\$|£|[A-Z]{3})$/.test(st?.attributes?.unit_of_measurement || "");

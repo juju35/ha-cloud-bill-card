@@ -172,3 +172,9 @@ test("a name from the YAML is never read as HTML", async () => {
   const card = await make("cloud-bill-card", { title: "<b>x</b>", providers: [{ entity: "sensor.ovh_cost", name: "<img src=x>" }] });
   assert.doesNotMatch(html(card), /<img|<b>x/);
 });
+
+test("a sensor that says project is a cost, one that says projected is a forecast", () => {
+  const hass = makeHass({ sensors: [cost("sensor.ovh_project_cost", "OVH project cost", 24), cost("sensor.ovh_projected_cost", "OVH projected cost", 40)] });
+  const [p] = cb.cbDiscover(hass, {});
+  assert.deepEqual([p.id, p.forecast], ["sensor.ovh_project_cost", "sensor.ovh_projected_cost"]);
+});

@@ -75,8 +75,8 @@ class CloudBillCard extends IlCard {
     }
   }
 
-  _pct(v) {
-    return ilIntl(Intl.NumberFormat, this._lang(), { style: "percent", maximumFractionDigits: 0, signDisplay: "exceptZero" }).format(v);
+  _pct(v, signDisplay = "exceptZero") {
+    return ilIntl(Intl.NumberFormat, this._lang(), { style: "percent", maximumFractionDigits: 0, signDisplay }).format(v);
   }
 
   _status(m) {
@@ -100,7 +100,7 @@ class CloudBillCard extends IlCard {
   _budget(m) {
     if (!m.budget) return "";
     const part = (v) => Math.min(100, Math.max(0, (v / m.budget) * 100)).toFixed(1);
-    return `<div class="bar${m.state === "over" ? " bad" : ""}"><i class="est" style="width:${part(m.estimate ?? m.spent)}%"></i><i style="width:${part(m.spent)}%"></i></div><div class="bl"><span class="mut">${rcEsc(this._t("spent_pct", { n: this._fmt((m.spent / m.budget) * 100) }))}</span><span class="mut">${rcEsc(this._t("budget_of", { v: this._money(m.budget, m.unit, 0) }))}</span></div>`;
+    return `<div class="bar${m.state === "over" ? " bad" : ""}"><i class="est" style="width:${part(m.estimate ?? m.spent)}%"></i><i style="width:${part(m.spent)}%"></i></div><div class="bl"><span class="mut">${rcEsc(this._t("spent_pct", { n: this._pct(m.spent / m.budget, "auto") }))}</span><span class="mut">${rcEsc(this._t("budget_of", { v: this._money(m.budget, m.unit, 0) }))}</span></div>`;
   }
 
   // The month so far, its estimate, last month's curve and the budget.

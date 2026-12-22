@@ -25,7 +25,7 @@ export default {
     days_left: "Hátralévő napok a hónapban: {n}",
     spent: "Elköltve ebben a hónapban",
     expected: "várható a hónap végén",
-    spent_pct: "{n} % elköltve",
+    spent_pct: "{n} elköltve",
     budget_of: "keret: {v}",
     today: "ma",
     curve: "A hónap költsége naponta",

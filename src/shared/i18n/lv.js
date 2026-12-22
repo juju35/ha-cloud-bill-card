@@ -25,7 +25,7 @@ export default {
     days_left: "Mēnesī atlikušās dienas: {n}",
     spent: "Iztērēts šomēnes",
     expected: "gaidāms mēneša beigās",
-    spent_pct: "iztērēti {n} %",
+    spent_pct: "iztērēti {n}",
     budget_of: "budžets {v}",
     today: "šodien",
     curve: "Mēneša izmaksas pa dienām",

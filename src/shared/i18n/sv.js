@@ -25,7 +25,7 @@ export default {
     days_left: "Dagar kvar i månaden: {n}",
     spent: "Spenderat denna månad",
     expected: "väntat vid månadens slut",
-    spent_pct: "{n} % spenderat",
+    spent_pct: "{n} spenderat",
     budget_of: "budget {v}",
     today: "i dag",
     curve: "Månadens kostnad, dag för dag",

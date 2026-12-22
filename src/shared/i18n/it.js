@@ -25,7 +25,7 @@ export default {
     days_left: "Giorni rimasti nel mese: {n}",
     spent: "Speso questo mese",
     expected: "previsto a fine mese",
-    spent_pct: "{n} % speso",
+    spent_pct: "{n} speso",
     budget_of: "budget {v}",
     today: "oggi",
     curve: "Costo del mese, giorno per giorno",

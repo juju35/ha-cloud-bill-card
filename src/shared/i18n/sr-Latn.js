@@ -25,7 +25,7 @@ export default {
     days_left: "Preostalo dana u mesecu: {n}",
     spent: "Potrošeno ovog meseca",
     expected: "očekivano na kraju meseca",
-    spent_pct: "potrošeno {n} %",
+    spent_pct: "potrošeno {n}",
     budget_of: "budžet {v}",
     today: "danas",
     curve: "Trošak meseca, dan po dan",

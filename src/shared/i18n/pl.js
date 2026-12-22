@@ -25,7 +25,7 @@ export default {
     days_left: "Pozostałe dni miesiąca: {n}",
     spent: "Wydano w tym miesiącu",
     expected: "przewidywane na koniec miesiąca",
-    spent_pct: "wydano {n} %",
+    spent_pct: "wydano {n}",
     budget_of: "budżet {v}",
     today: "dziś",
     curve: "Koszt miesiąca, dzień po dniu",

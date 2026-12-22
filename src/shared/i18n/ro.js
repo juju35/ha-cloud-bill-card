@@ -25,7 +25,7 @@ export default {
     days_left: "Zile rămase în lună: {n}",
     spent: "Cheltuit luna aceasta",
     expected: "estimat la sfârșitul lunii",
-    spent_pct: "{n} % cheltuit",
+    spent_pct: "{n} cheltuit",
     budget_of: "buget {v}",
     today: "azi",
     curve: "Costul lunii, zi cu zi",

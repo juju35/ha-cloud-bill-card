@@ -25,7 +25,7 @@ export default {
     days_left: "Preostali dnevi v mesecu: {n}",
     spent: "Porabljeno ta mesec",
     expected: "pričakovano ob koncu meseca",
-    spent_pct: "porabljeno {n} %",
+    spent_pct: "porabljeno {n}",
     budget_of: "proračun {v}",
     today: "danes",
     curve: "Strošek meseca po dnevih",

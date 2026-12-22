@@ -25,7 +25,7 @@ export default {
     days_left: "Zbývající dny v měsíci: {n}",
     spent: "Utraceno tento měsíc",
     expected: "očekáváno na konci měsíce",
-    spent_pct: "utraceno {n} %",
+    spent_pct: "utraceno {n}",
     budget_of: "rozpočet {v}",
     today: "dnes",
     curve: "Náklady měsíce den po dni",

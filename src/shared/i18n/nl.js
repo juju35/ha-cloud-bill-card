@@ -25,7 +25,7 @@ export default {
     days_left: "Resterende dagen deze maand: {n}",
     spent: "Deze maand uitgegeven",
     expected: "verwacht aan het eind van de maand",
-    spent_pct: "{n} % uitgegeven",
+    spent_pct: "{n} uitgegeven",
     budget_of: "budget {v}",
     today: "vandaag",
     curve: "Kosten van de maand, dag voor dag",
