@@ -1,6 +1,6 @@
 {
   "name": "ha-cloud-bill-card",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Lovelace card for cloud bills in Home Assistant: spent this month, estimate, budget, providers such as AWS, OVHcloud and Scaleway, and what rises",
   "repository": {
     "type": "git",
