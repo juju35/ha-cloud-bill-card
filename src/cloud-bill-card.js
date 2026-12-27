@@ -174,8 +174,7 @@ class CloudBillCard extends IlCard {
 
   _draw(m) {
     if (!this._changed(this._parts(m))) return;
-    this._paint(m.state, this._head(m, this._sub(m), this._status(m)) + this._body(m), "", this._dark() ? " dk" : "");
-    this._fitPill();
+    if (this._paint(m.state, this._head(m, this._sub(m), this._status(m)) + this._body(m), "", this._dark() ? " dk" : "")) this._fitPill();
   }
 
   _bindAfter(root) {
@@ -242,8 +241,7 @@ class CloudBillMiniCard extends rcMini(CloudBillCard, "cloud-bill-mini-card", ""
     const money = (v) => (v == null ? "–" : this._money(v, m.unit, 0));
     const last = m.budget ? this._figure(this._t("m_budget"), money(m.budget)) : this._figure(this._t("m_last"), money(m.prevTotal));
     const row = none ? "" : `<div class="b3">${this._figure(this._t("m_spent"), money(m.spent), "", m.state === "over" ? "red" : "")}${this._figure(this._t("m_expected"), money(m.estimate), "", this._tone(m, m.estimate))}${last}</div>`;
-    this._paint(m.state, this._head(m, m.state === "none" ? this._t("no_provider") : this._sub(m), this._status(m)) + row, "", `${this._dark() ? " dk" : ""}${row || this._config.illustration === false ? "" : " alone"}`);
-    this._fitPill();
+    if (this._paint(m.state, this._head(m, m.state === "none" ? this._t("no_provider") : this._sub(m), this._status(m)) + row, "", `${this._dark() ? " dk" : ""}${row || this._config.illustration === false ? "" : " alone"}`)) this._fitPill();
   }
 }
 

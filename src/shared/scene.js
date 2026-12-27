@@ -61,7 +61,8 @@ const cbCentre = (k, night, over) => {
 };
 
 const cbReceipt = (k, share, over) => {
-  const end = 49 + (over ? 33 : Math.min(1, Math.max(0, share)) * 30);
+  // To a tenth: the drawing stays the same for a change too small to be seen.
+  const end = 49 + (over ? 33 : Math.round(Math.min(1, Math.max(0, share)) * 300) / 10);
   let edge = "";
   for (let i = 0; i < 8; i++) edge += `L${(292.3 - i * 3.375).toFixed(1)} ${(end - (i % 2 ? 0 : 2.2)).toFixed(1)}`;
   k.path(`M269 32H296V${end + 2}H269Z`, "#14264a", { o: 0.16 });
